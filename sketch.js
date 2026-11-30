@@ -83,7 +83,7 @@ let capaTexturaPergamino = null;
 let textoConfesionActual = "";
 let confesionGuardada = "";
 let pergamino = { x: 0, y: 0, w: 0, h: 0 };
-let btnGuardar = { x: 0, y: 0, w: 260, h: 50 };
+let btnGuardar = { x: 0, y: 0, w: 330, h: 52 };
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -355,16 +355,16 @@ function actualizarPosiciones() {
   btnAudioX = width - 100;
   btnAudioY = 76;
 
-  // Escena 2
-  panelInfo2.w = min(width * 0.44, 520);
-  panelInfo2.h = height * 0.68;
-  panelInfo2.x = width * 0.66;
+  // Escena 2 (Panel ampliado para albergar cómodamente toda la descripción de la banda)
+  panelInfo2.w = min(width * 0.49, 610);
+  panelInfo2.h = min(height * 0.74, 580);
+  panelInfo2.x = width * 0.65;
   panelInfo2.y = height * 0.54;
 
-  btnShow.w = min(panelInfo2.w * 0.78, 320);
-  btnShow.h = 54;
+  btnShow.w = min(panelInfo2.w * 0.72, 320);
+  btnShow.h = 52;
   btnShow.x = panelInfo2.x;
-  btnShow.y = panelInfo2.y + panelInfo2.h * 0.34;
+  btnShow.y = panelInfo2.y + panelInfo2.h * 0.38;
 
   // Escena 3: Alistar a Nacho
   nachoPos3.h = min(height * 0.78, 620);
@@ -406,14 +406,14 @@ function actualizarPosiciones() {
   btnConfesar.x = width / 2;
   btnConfesar.y = height - 85;
 
-  // Escena 5
-  pergamino.w = min(width * 0.64, 650);
-  pergamino.h = min(height * 0.68, 460);
+  // Escena 5 (Botón "GUARDAR CONFESIÓN" más ancho para que la letra no quede apeñuzcada)
+  pergamino.w = min(width * 0.66, 670);
+  pergamino.h = min(height * 0.68, 465);
   pergamino.x = width / 2;
   pergamino.y = height * 0.48;
 
-  btnGuardar.w = 265;
-  btnGuardar.h = 50;
+  btnGuardar.w = min(pergamino.w * 0.62, 345);
+  btnGuardar.h = 52;
   btnGuardar.x = pergamino.x;
   btnGuardar.y = pergamino.y + pergamino.h * 0.36;
 
@@ -587,7 +587,6 @@ function dibujarCursorPersonalizado() {
 function cambiarEscena(nuevaEscena) {
   escenaActual = nuevaEscena;
 
-  // Al volver a Escena 1 (reinicio), se detienen lamparas y toi
   if (escenaActual === 1) {
     detenerMusicaLamparas();
     detenerMusicaToi();
@@ -609,7 +608,6 @@ function cambiarEscena(nuevaEscena) {
     actualizarPosiciones();
   }
 
-  // Escena 4 y Escena 5: detiene elviejogordo.mp3 y reproduce cancionpararomperlamparas.mp3
   if (escenaActual === 4) {
     detenerMusica();
     detenerMusicaToi();
@@ -624,7 +622,6 @@ function cambiarEscena(nuevaEscena) {
     iniciarMusicaLamparas();
   }
 
-  // Escena 6: detiene cancionpararomperlamparas.mp3 e inicia dinámica de toi.mp3
   if (escenaActual === 6) {
     detenerMusica();
     detenerMusicaLamparas();
@@ -638,7 +635,6 @@ function cambiarEscena(nuevaEscena) {
     actualizarPosiciones();
   }
 
-  // Escena 7: continúa sonando toi.mp3 en bucle sin interrupción
   if (escenaActual === 7) {
     detenerMusica();
     detenerMusicaLamparas();
@@ -806,7 +802,7 @@ function alternarMusica() {
 }
 
 // ==========================================
-// ESCENA 2: TELÓN ILUSTRADO PANTALLA COMPLETA -> REVELA IMAGEN Y TEXTO
+// ESCENA 2: TELÓN ILUSTRADO PANTALLA COMPLETA -> REVELA IMAGEN Y DESCRIPCIÓN DE LA BANDA
 // ==========================================
 function dibujarEscena2() {
   background(12, 4, 8);
@@ -817,7 +813,7 @@ function dibujarEscena2() {
     ellipse(width * 0.5, height * 0.52, r * 1.4, r);
   }
 
-  let posXImg = width * 0.28;
+  let posXImg = width * 0.25;
   let posYImg = height * 0.55;
   let altoImg = height * 0.80;
 
@@ -844,18 +840,25 @@ function dibujarEscena2() {
   noStroke();
   textFont(fuentePrincipal);
   fill(235, 215, 175);
-  textSize(constrain(pw * 0.088, 32, 48));
-  text("La Banda", px, py - ph * 0.32);
+  textSize(constrain(pw * 0.078, 30, 44));
+  text("La Banda", px, py - ph * 0.37);
 
   textFont(fuenteSecundaria);
-  fill(220, 205, 190);
-  textSize(constrain(pw * 0.042, 18, 24));
+  fill(228, 212, 192);
+  let tamDesc = constrain(min(pw * 0.031, ph * 0.033), 14, 19);
+  textSize(tamDesc);
+  textLeading(tamDesc * 1.35);
+
+  let descripcionBanda =
+    "Nacho y sus Aguacates es una banda de rock alternativo que nació de la terquedad creativa de Nacho, quien, cansado de que nadie compartiera su visión musical, decidió empezar solo. Poco a poco, a su alrededor se fueron sumando los \"aguacates\": los integrantes que hoy le dan forma y sabor al proyecto.\n\n" +
+    "Su sello distintivo son sus shows irrepetibles: cada presentación es un experimento distinto, sin setlists clonados ni fórmulas gastadas. Improvisación, energía y sorpresa se mezclan en un directo que nunca se repite, porque para esta banda, cada noche es una oportunidad de reinventarse.";
+
   text(
-    "[ Descripción de la banda próximamente ]\n\nAquí irá la historia y esencia de\nNacho y sus aguacates.",
+    descripcionBanda,
     px,
-    py - ph * 0.04,
-    pw * 0.80,
-    ph * 0.45
+    py - ph * 0.02,
+    pw * 0.86,
+    ph * 0.58
   );
 
   let sobreBtnShow = telonAbierto && aperturaTelon > 0.8 && mouseEnBoton(btnShow.x, btnShow.y, btnShow.w, btnShow.h);
@@ -873,7 +876,7 @@ function dibujarEscena2() {
   noStroke();
   fill(245, 240, 230);
   textFont(fuenteSecundaria);
-  textSize(constrain(btnShow.w * 0.095, 20, 28));
+  textSize(constrain(btnShow.w * 0.088, 19, 26));
   text("Que comience el show", btnShow.x, btnShow.y - 2);
 
   if (telonAbierto && aperturaTelon < 1) {
@@ -1341,6 +1344,7 @@ function dibujarPergaminoIlustrado(px, py, pw, ph, escala) {
     );
   }
 
+  // Botón "GUARDAR CONFESIÓN" ampliado y con letra más proporcionada
   let sobreBtnGuardar = mouseEnBoton(btnGuardar.x, btnGuardar.y, btnGuardar.w, btnGuardar.h);
   if (sobreBtnGuardar) {
     fill(150, 26, 32);
@@ -1357,12 +1361,12 @@ function dibujarPergaminoIlustrado(px, py, pw, ph, escala) {
   noFill();
   stroke(215, 175, 110, 170);
   strokeWeight(1.2);
-  rect(1, ph * 0.36 - 1, btnGuardar.w - 8, btnGuardar.h - 8, 8);
+  rect(1, ph * 0.36 - 1, btnGuardar.w - 10, btnGuardar.h - 10, 8);
 
   noStroke();
   fill(245, 232, 205);
   textFont(fuenteSecundaria);
-  textSize(24);
+  textSize(constrain(btnGuardar.w * 0.056, 17, 20));
   text("GUARDAR CONFESIÓN", 0, ph * 0.36 - 2);
 
   pop();
@@ -1579,7 +1583,6 @@ function dibujarPersonajeArrastrable(indice) {
 function dibujarEscena7_CierreInstagram() {
   background(9, 5, 10);
 
-  // Halo atmosférico de cierre
   noStroke();
   for (let r = max(width, height) * 0.85; r > 0; r -= 32) {
     fill(52, 10, 22, 14);
@@ -1594,16 +1597,13 @@ function dibujarEscena7_CierreInstagram() {
   push();
   translate(px, py);
 
-  // Sombra proyectada del pase ilustrado
   noStroke();
   fill(4, 2, 4, 200);
   dibujarContornoIrregularPergamino(pw + 14, ph + 14, 0.5);
 
-  // Base oscura tipo cartulina/pase artesanal
   fill(22, 12, 16);
   dibujarContornoIrregularPergamino(pw, ph, 0);
 
-  // Textura ilustrada sutil encima
   if (capaTexturaPergamino) {
     push();
     tint(180, 120, 95, 55);
@@ -1611,7 +1611,6 @@ function dibujarEscena7_CierreInstagram() {
     pop();
   }
 
-  // Doble borde entintado dorado y carmesí
   noFill();
   stroke(205, 165, 95);
   strokeWeight(3);
@@ -1621,14 +1620,12 @@ function dibujarEscena7_CierreInstagram() {
   strokeWeight(1.5);
   dibujarContornoIrregularPergamino(pw - 14, ph - 14, 2.2);
 
-  // Muescas laterales estilo ticket de concierto
   fill(9, 5, 10);
   stroke(205, 165, 95);
   strokeWeight(2);
   arc(-pw / 2, 0, 28, 28, -HALF_PI, HALF_PI);
   arc(pw / 2, 0, 28, 28, HALF_PI, PI + HALF_PI);
 
-  // Línea punteada divisoria del talón izquierdo
   let xDivisor = -pw * 0.22;
   stroke(205, 165, 95, 110);
   strokeWeight(1.5);
@@ -1636,7 +1633,6 @@ function dibujarEscena7_CierreInstagram() {
     line(xDivisor, ly, xDivisor, ly + 7);
   }
 
-  // Ilustración de Nacho completo en el lado izquierdo del pase
   let imgCierre = imgsNachoEstados[4] || imgEscena1;
   if (imgCierre && imgCierre.width > 0) {
     let altoImg = ph * 0.78;
@@ -1644,7 +1640,6 @@ function dibujarEscena7_CierreInstagram() {
     image(imgCierre, -pw * 0.35, ph * 0.02, anchoImg, altoImg);
   }
 
-  // Contenido lado derecho: Título principal con CloisterBlack.ttf
   let centroDerX = pw * 0.13;
   noStroke();
   textFont(fuentePrincipal);
@@ -1652,7 +1647,6 @@ function dibujarEscena7_CierreInstagram() {
   textSize(constrain(pw * 0.054, 28, 42));
   text("Nacho y sus aguacates", centroDerX, -ph * 0.31);
 
-  // Pequeña descripción de invitación a seguirlos con Agincourt.otf
   textFont(fuenteSecundaria);
   fill(225, 208, 182);
   textSize(constrain(pw * 0.025, 16, 21));
@@ -1669,7 +1663,6 @@ function dibujarEscena7_CierreInstagram() {
 
   pop();
 
-  // Botón interactivo de Instagram con Agincourt.otf
   let sobreBtnIg = mouseEnBoton(btnInstagram7.x, btnInstagram7.y, btnInstagram7.w, btnInstagram7.h);
   if (sobreBtnIg) {
     fill(178, 36, 46);
@@ -1693,7 +1686,6 @@ function dibujarEscena7_CierreInstagram() {
   textSize(constrain(btnInstagram7.w * 0.060, 18, 24));
   text("Seguir @nacho_y_sus_aguacates", btnInstagram7.x, btnInstagram7.y - 2);
 
-  // Botón inferior para reiniciar y volver a la Escena 1 (donde se detiene toi.mp3)
   let sobreReiniciar = mouseEnBoton(btnReiniciar7.x, btnReiniciar7.y, btnReiniciar7.w, btnReiniciar7.h);
   if (sobreReiniciar) {
     fill(45, 22, 28);
